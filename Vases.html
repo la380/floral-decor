@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vases</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --pink: #ec407a;
+            --light-pink: #f8bbd0;
+            --dark-pink: #d81b60;
+            --background-color: #fce4ec;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: #333;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #ffffffd7;
+            padding: 1rem 9%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .1);
+        }
+
+        header .logo {
+            font-size: 1.8rem;
+            color: var(--pink);
+            font-weight: bold;
+            font-family: cursive;
+        }
+
+        /* Navbar styling */
+        header .navbar {
+            display: flex;
+            align-items: center;
+            list-style: none;
+        }
+
+        header .navbar a {
+            font-size: 1.3rem;
+            padding: 1rem 0.5rem;
+            color: #666;
+            position: relative;
+        }
+
+        /* Navbar hover effect */
+        header .navbar a:hover {
+            color: white;
+            background-color: var(--pink);
+            padding: 0.5rem 1.5rem;
+            border-radius: 5rem;
+            transition: color 0.3s ease-in-out, background-color 0.3s ease-in-out;
+        }
+
+        header .icons a {
+            font-size: 1.8rem;
+            color: #333;
+            margin-left: 1.5rem;
+        }
+
+        header .icons a:hover {
+            color: var(--pink);
+        }
+
+        header #toggler {
+            display: none;
+        }
+
+        header .fa-bars {
+            font-size: 3rem;
+            color: #333;
+            border-radius: .5rem;
+            padding: .5rem 1.5rem;
+            cursor: pointer;
+            border: .1rem solid rgba(0,0,0,.3);
+            display: none;
+        }
+
+        /* Dropdown styling */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #fff;
+            min-width: 160px;
+            box-shadow: 0 8px 8px rgba(0, 0, 0, 0.1);
+            z-index: 0.5;
+            border-radius: 3px;
+        }
+
+        .dropdown-content a {
+            padding: 10px ;
+            display: block;
+            text-align: left;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--pink);
+            color: #fff;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Responsive layout */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 5%;
+            }
+            header .navbar {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: white;
+                display: none;
+            }
+
+            header #toggler:checked ~ .navbar {
+                display: flex;
+            }
+
+            header .navbar a {
+                margin-bottom: 0.5rem;
+                padding: 0.5rem;
+                width: 100%;
+                text-align: center;
+            }
+
+            header .fa-bars {
+                display: block;
+            }
+
+            .dropdown-content {
+                position: static;
+            }
+        }
+
+        /* Main Product Section */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-top: 80px; /* Adds space for the fixed header */
+        }
+
+        .product {
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .product h2 {
+            font-size: 1.5rem;
+            color: var(--pink);
+            margin: 15px 0;
+        }
+
+        .product p {
+            color: #757575;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            display: block;
+            font-size: 1.2rem;
+            color: var(--dark-pink);
+            margin-bottom: 15px;
+        }
+
+        button {
+            background-color: var(--pink);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: var(--dark-pink);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            background-color: var(--light-pink);
+            padding: 2rem;
+            color: white;
+        }
+
+        footer .social-icons a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        .newsletter {
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            margin-top: 10px;
+        }
+
+        .subscribe {
+            background-color: var(--pink);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .subscribe:hover {
+            background-color: var(--dark-pink);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <input type="checkbox" name="" id="toggler">
+        <label for="toggler" class="fas fa-bars"></label>
+        <a href="#" class="logo">Blooming Petals</a>
+        <nav class="navbar">
+            <a href="index.html.html" style="font-size: 20px;">Home</a>&nbsp;
+            <a href="about us.html" style="font-size: 20px;">About Us</a>&nbsp;
+            <div class="dropdown">
+                <a href="#"style="font-size: 20px;">Gallery</a>&nbsp;
+                <div class="dropdown-content">
+                    <a href="bouquet.html">Bouquets</a>
+                    <a href="Vases.html">Vases</a>
+                    <a href="sh1.html">Floral Decor</a>
+                </div>
+            </div>
+            <a href="web1.html" style="font-size: 20px;">Shop</a>&nbsp;
+            <a href="contact.html" style="font-size: 20px;">Contact</a>
+        </nav>
+        <div class="icons">
+            <a href="#" class="fas fa-heart"></a>
+            <a href="#" class="fas fa-shopping-cart"></a>
+            <a href="#" class="fas fa-user"></a>
+        </div>
+    </header>
+
+    <!-- Product Section -->
+    <section class="products">
+        <div class="product">
+            <img src="assets/images/pic1.jpg" alt="SPHINX Decorataive Glass Vase">
+            <h2> <i>SPHINX Decorataive Glass Vase</i></h2>
+            <span class="price">$50</span>
+            <button>Buy Now</button>
+        </div>
+
+        <div class="product">
+            <img src="assets/images/pic2.jpg" alt="White Distressed Urn">
+            <h2><i>White Distressed Urn</i></h2>
+            <span class="price">$60</span>
+            <button>Buy Now</button>
+        </div>
+
+        <div class="product">
+            <img src="assets/images/pic3.jpg" alt="Garden Symphony">
+            <h2><i>Garden Symphony </i></h2>
+            <span class="price">$45</span>
+            <button>Buy Now</button>
+        </div>
+
+        <div class="product">
+            <img src="assets/images/pic4.jpg" alt="Pure Romance">
+            <h2><i>Vanita Glass Vase - Green - Wide</i></h2>
+            <span class="price">$55</span>
+            <button>Buy Now</button>
+        </div>
+
+        <div class="product">
+            <img src="assets/images/pic5.jpg" alt="Decorative Glass Vase Blue">
+            <h2><i>Decorative Glass Vase Blue
+            </i></h2>
+            <span class="price">$75</span>
+            <button>Buy Now</button>
+        </div>
+
+        <div class="product">
+            <img src="assets/images/pic6.jpg" alt="Ribbed Glass Vases">
+            <h2><i>Ribbed Glass Vases</i></h2>
+            <span class="price">$40</span>
+            <button>Buy Now</button>
+        </div>
+
+        <div class="product">
+            <img src="assets/images/pic7.jpg" alt="White & Gold Resin Large Flower Vase">
+            <h2><i>White & Gold Resin Large Flower Vase</i></h2>
+            <span class="price">$65</span>
+            <button>Buy Now</button>
+        </div>
+
+        <div class="product">
+            <img src="assets/images/pic8.jpg" alt="Modern Ribbed Glass Vase">
+            <h2><i>Modern Ribbed Glass Vase</i></h2>
+            <span class="price">$80</span>
+            <button>Buy Now</button>
+        </div>
+
+        <div class="product">
+            <img src="assets/images/pic9.jpg" alt=">Recycled Glass 2-Way Flower Vase">
+            <h2><i>Recycled Glass 2-Way Flower Vase</i></h2>
+            <span class="price">$55</span>
+            <button>Buy Now</button>
+        </div>
+
+        <div class="product">
+            <img src="assets/images/pic10.jpg" alt="Cuboidal Flower Vase">
+            <h2><i>Cuboidal Flower Vase</i></h2>
+            <span class="price">$70</span>
+            <button>Buy Now</button>
+        </div>
+
+        <div class="product">
+            <img src="assets/images/pic11.jpg" alt="Cuboidal Flower Vase">
+            <h2><i>PinkRose Vase</i></h2>
+            <span class="price">$70</span>
+            <button>Buy Now</button>
+        </div>
+
+        <div class="product">
+            <img src="assets/images/pic12.jpg" alt="Cuboidal Flower Vase">
+            <h2><i>SunFlower Vase</i></h2>
+            <span class="price">$70</span>
+            <button>Buy Now</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 Blooming Petals. All Rights Reserved.</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+    </footer>
+
+</body>
+</html>

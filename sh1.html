@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backdrop Decor Shop</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css">
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="assets/css/vendor/font.awesome.min.css">
+    <!-- Linear Icons CSS -->
+    <link rel="stylesheet" href="assets/css/vendor/linearicons.min.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="assets/css/plugins/swiper-bundle.min.css">
+    <!-- Animation CSS -->
+    <link rel="stylesheet" href="assets/css/plugins/animate.min.css">
+    <!-- Jquery ui CSS -->
+    <link rel="stylesheet" href="assets/css/plugins/jquery-ui.min.css">
+    <!-- Nice Select CSS -->
+    <link rel="stylesheet" href="assets/css/plugins/nice-select.min.css">
+    <!-- Magnific Popup -->
+    <link rel="stylesheet" href="assets/css/plugins/magnific-popup.css">
+
+    <style>
+        :root {
+            --pink: #e84393;
+        }
+
+        * {
+            margin: 0;
+            box-sizing: border-box;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            outline: none;
+            border: none;
+            text-decoration: none;
+            text-transform: capitalize;
+            transition: .2s linear;
+        }
+
+        html {
+            font-size: 62.5%;
+            scroll-behavior: smooth;
+            scroll-padding-top: 6rem;
+            overflow-x: hidden;
+        }
+
+        body {
+            margin-top: 8rem;
+            /* Space for fixed header */
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            padding: 2rem 9%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            box-shadow: 0 .5rem 1rem rgb(0, 0, 0, .1);
+        }
+
+        header .logo {
+            font-size: 2rem;
+            color: var(--pink);
+            font-weight: bold;
+            font-family: cursive;
+        }
+
+        header .logo span {
+            color: var(--pink);
+        }
+
+        header .navbar {
+            display: flex;
+            align-items: center;
+            list-style: none;
+        }
+
+        header .navbar a {
+            font-size: 1.3rem;
+            padding: 1rem 0.5rem;
+            color: #666;
+            position: relative;
+        }
+
+        /* Navbar hover effect */
+        header .navbar a:hover {
+            color: white;
+            background-color: var(--pink);
+            padding: 0.5rem 1.5rem;
+            border-radius: 5rem;
+            transition: color 0.3s ease-in-out, background-color 0.3s ease-in-out;
+        }
+
+        header .icons a {
+            font-size: 3rem;
+            color: #333;
+            margin-left: 1.5rem;
+        }
+
+        header .icons a:hover {
+            color: var(--pink);
+        }
+
+        header #toggler {
+            display: none;
+        }
+
+        header .fa-bars {
+            font-size: 3rem;
+            color: #333;
+            border-radius: .5rem;
+            padding: .5rem 1.5rem;
+            cursor: pointer;
+            border: .1rem solid rgba(0, 0, 0, .3);
+            display: none;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #fff;
+            min-width: 160px;
+            box-shadow: 0 8px 8px rgba(0, 0, 0, 0.1);
+            z-index: 0.5;
+            border-radius: 3px;
+        }
+
+        .dropdown-content a {
+            padding: 10px;
+            display: block;
+            text-align: left;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--pink);
+            color: #fff;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Style for Hero and existing content */
+        .hero {
+            background: rgb(255, 192, 203);
+            background-size: cover;
+            height: 60vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            margin-top: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .hero p {
+            font-size: 2rem;
+            z-index: 2;
+        }
+
+        .btn-hero {
+            background-color: rgb(241, 90, 115);
+            color: white;
+            font-size: 2rem;
+            padding: 1rem 3rem;
+            border-radius: 5rem;
+            z-index: 2;
+        }
+
+        .btn-hero:hover {
+            background-color: rgb(245, 117, 139);
+            color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: #333;
+            margin: 3rem 0;
+        }
+
+        .card-img-top {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card {
+            margin-bottom: 2rem;
+            border: .1rem solid rgba(0, 0, 0, .1);
+        }
+
+        .card-body {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .card-title {
+            font-size: 1.6rem;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .card-text {
+            font-size: 1.4rem;
+            color: var(--pink);
+            margin-bottom: 1rem;
+        }
+
+        .btn-card {
+            display: inline-block;
+            font-size: 1.5rem;
+            border-radius: 5rem;
+            color: #fff;
+            padding: .8rem 3rem;
+            background-color: #333;
+        }
+
+        .btn-card:hover {
+            background-color: var(--pink);
+            color: #fff;
+        }
+
+        footer p {
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <input type="checkbox" name="" id="toggler">
+        <label for="toggler" class="fas fa-bars"></label>
+
+        <a href="#" class="logo">Flower<span>.</span></a>
+
+        <nav class="navbar">
+            <a href="index.html">home</a>
+            <a href="about us.html">about</a>
+            <div class="dropdown">
+                <a href="#">products</a>
+                <div class="dropdown-content">
+                    <a href="bouquet.html">bouquet</a>
+                    <a href="Vases.html">vase</a>
+                    <a href="sh1.html">decoration</a>
+                </div>
+            </div>
+            <a href="web1.html">shop</a>
+            <a href="contact.html">contact</a>
+        </nav>
+
+        <div class="icons">
+            <a href="#" class="fas fa-heart"></a>
+            <a href="#" class="fas fa-shopping-cart"></a>
+            <a href="#" class="fas fa-user"></a>
+        </div>
+
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Welcome to Our Backdrop Decor Shop</h1><br>
+        <p>Transform your events with our stunning backdrops!</p>
+        <a href="#" class="btn-hero">Shop Now</a>
+    </div>
+
+    <!-- Product Section -->
+    <div class="container mt-5">
+        <h2 class="section-title">Our Products</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="assets/images/decor1 - Copy.jpg" class="card-img-top" alt="Backdrop 1">
+
+                    <div class="card-body">
+                        <h5 class="card-title">Elegant Floral Backdrop</h5>
+                        <p class="card-text">$100.00</p>
+                        <a href="#" class="btn-card">View Details</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="assets/images/decor2 - Copy.jpg" class="card-img-top" alt="Backdrop 2">
+                    <div class="card-body">
+                        <h5 class="card-title">Rustic Wood Backdrop</h5>
+                        <p class="card-text">$120.00</p>
+                        <a href="#" class="btn-card">View Details</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="assets/images/decor4 - Copy.jpg" class="card-img-top" alt="Backdrop 3">
+                    <div class="card-body">
+                        <h5 class="card-title">Elegant Drapes Backdrop</h5>
+                        <p class="card-text">$150.00</p>
+                        <a href="#" class="btn-card">View Details</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="assets/images/decor3 - Copy.jpg" class="card-img-top" alt="Backdrop 1">
+                    <div class="card-body">
+                        <h5 class="card-title">Elegant Floral Backdrop</h5>
+                        <p class="card-text">$100.00</p>
+                        <a href="#" class="btn-card">View Details</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="assets/images/decor4 - Copy.jpg" class="card-img-top" alt="Backdrop 2">
+                    <div class="card-body">
+                        <h5 class="card-title">Rustic Wood Backdrop</h5>
+                        <p class="card-text">$120.00</p>
+                        <a href="#" class="btn-card">View Details</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="assets/images/decor5 - Copy.jpg" class="card-img-top" alt="Backdrop 3">
+                    <div class="card-body">
+                        <h5 class="card-title">Elegant Drapes Backdrop</h5>
+                        <p class="card-text">$150.00</p>
+                        <a href="#" class="btn-card">View Details</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="assets/images/decor6 - Copy.jpg" class="card-img-top" alt="Backdrop 2">
+                    <div class="card-body">
+                        <h5 class="card-title">Rustic Wood Backdrop</h5>
+                        <p class="card-text">$120.00</p>
+                        <a href="#" class="btn-card">View Details</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="assets/images/decor7.jpg" class="card-img-top" alt="Backdrop 2">
+                    <div class="card-body">
+                        <h5 class="card-title">Rustic Wood Backdrop</h5>
+                        <p class="card-text">$120.00</p>
+                        <a href="#" class="btn-card">View Details</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="assets/images/decor1 - Copy.jpg" class="card-img-top" alt="Backdrop 2">
+                    <div class="card-body">
+                        <h5 class="card-title">Rustic Wood Backdrop</h5>
+                        <p class="card-text">$120.00</p>
+                        <a href="#" class="btn-card">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-light text-center p-3 mt-5">
+        <p>&copy; 2024 Backdrop Decor Shop. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.7/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouquets</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: white;
+        }
+
+        /* Navbar & Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #ffffffd7;
+            padding: 1rem 9%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .1);
+        }
+
+        header .logo {
+            font-size: 1.8rem;
+            color: #ec407a;
+            font-weight: bold;
+            font-family: cursive;
+        }
+
+        header .navbar {
+            display: flex;
+            align-items: center;
+            list-style: none;
+        }
+
+        header .navbar a {
+            font-size: 1.3rem;
+            padding: 1rem 0.5rem;
+            color: #666;
+            position: relative;
+        }
+
+        header .navbar a:hover {
+            color: white;
+            background-color: #ec407a;
+            padding: 0.5rem 1.5rem;
+            border-radius: 5rem;
+            transition: color 0.3s ease-in-out, background-color 0.3s ease-in-out;
+        }
+
+        header .icons a {
+            font-size: 1.8rem;
+            color: #333;
+            margin-left: 1.5rem;
+        }
+
+        header .icons a:hover {
+            color: #ec407a;
+        }
+
+        /* Dropdown styling */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #fff;
+            min-width: 160px;
+            box-shadow: 0 8px 8px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            border-radius: 3px;
+        }
+
+        .dropdown-content a {
+            padding: 10px;
+            display: block;
+            text-align: left;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ec407a;
+            color: #fff;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: pink;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 20px;
+            margin-top: 80px; /* Adds space for the fixed header */
+        }
+
+        .hero h3 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #db1f77b0;
+            margin-right: 200px;
+            margin-left: 200px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-right: 200px;
+            margin-left: 200px;
+            color: #333;
+        }
+
+        /* Product Section */
+        .product-section {
+            margin-top: 40px;
+        }
+
+        .product-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: bold;
+            color: #3f2036;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .product-card {
+            border: none;
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+
+        .product-img {
+            border-radius: 10px;
+            width: 100%;
+            height: auto;
+        }
+
+        .product-info {
+            margin-top: 15px;
+        }
+
+        .product-info h5 {
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        .product-info p {
+            color: #be4b75;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .add-to-cart {
+            background-color: #e573a9;
+            color: white;
+            border-radius: 5px;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+
+        .add-to-cart:hover {
+            background-color: #d2608f;
+        }
+
+        .hero h4 {
+            font-size: 3rem;
+            color: #ecaed2;
+            font-weight: bold;
+            font-family: 'Times New Roman', Times, serif;
+            margin-bottom: 170px;
+            margin-right: 90px;
+            padding-right: 70px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            background-color: #f8bbd0;
+            padding: 2rem;
+            color: white;
+            margin-top: 50px;
+        }
+
+        footer .social-icons a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        .newsletter {
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            margin-top: 10px;
+        }
+
+        .subscribe {
+            background-color: #ec407a;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .subscribe:hover {
+            background-color: #d81b60;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">Blooming Petals</a>
+        <nav class="navbar">
+            <a href="index.html.html" style="font-size: 20px;">Home</a>&nbsp;
+            <a href="about us.html" style="font-size: 20px;">About Us</a>&nbsp;
+            <div class="dropdown">
+                <a href="#"style="font-size: 20px;">Gallery</a>&nbsp;
+                <div class="dropdown-content">
+                    <a href="bouquet.html">Bouquets</a>
+                    <a href="Vases.html">Vases</a>
+                    <a href="sh1.html">Floral Decor</a>
+                </div>
+            </div>
+            <a href="web1.html" style="font-size: 20px;">Shop</a>&nbsp;
+            <a href="contact.html" style="font-size: 20px;">Contact</a>
+        </nav>
+        <div class="icons">
+            <a href="#" class="fas fa-heart"></a>
+            <a href="#" class="fas fa-shopping-cart"></a>
+            <a href="#" class="fas fa-user"></a>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <div class="hero">
+        <div>
+            <h3><i>The Biggest Selection of Fresh Bouquets for Any Occasion!</i></h3>
+            <p>We work with the leading florists because quality is our priority.</p>
+        </div>
+    </div>
+
+    <!-- Featured Products Section -->
+    <section class="container product-section">
+        <h2>Featured Products</h2>
+        <div class="row">
+            <!-- Product 1 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="card product-card">
+                    <img src="assets/images/bouquet(1).jpg" class="card-img-top product-img" alt="Flower 1">
+                    <div class="product-info">
+                        <h6>12 Stem Assorted Asiatic Lily Bunch</h6>
+                        <p>$59.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="card product-card">
+                    <img src="assets/images/bouquet(2).jpg" class="card-img-top product-img" alt="Flower 2">
+                    <div class="product-info">
+                        <h5>Stargazer Lily Bouquet</h5>
+                        <p>$59.99 <span style="text-decoration: line-through;">$79.00</span></p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="card product-card">
+                    <img src="assets/images/bouquet(3).jpg" class="card-img-top product-img" alt="Flower 3">
+                    <div class="product-info">
+                        <h5>Pink & White Long Stemmed Roses</h5>
+                        <p>$59.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="card product-card">
+                    <img src="assets/images/bouquet(4).jpg" class="card-img-top product-img" alt="Flower 4">
+                    <div class="product-info">
+                        <h5>Wildflower Pastel Bouquet</h5>
+                        <p>$59.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="card product-card">
+                    <img src="assets/images/bouquet(5).jpg" class="card-img-top product-img" alt="Flower 4">
+                    <div class="product-info">
+                        <h5>Wildflower Pastel Bouquet</h5>
+                        <p>$59.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="card product-card">
+                    <img src="assets/images/bouquet(6).jpg" class="card-img-top product-img" alt="Flower 4">
+                    <div class="product-info">
+                        <h5>Wildflower Pastel Bouquet</h5>
+                        <p>$59.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="card product-card">
+                    <img src="assets/images/bouquet(7).jpg" class="card-img-top product-img" alt="Flower 4">
+                    <div class="product-info">
+                        <h5>Wildflower Pastel Bouquet</h5>
+                        <p>$59.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="card product-card">
+                    <img src="assets/images/bouquet(8).png" class="card-img-top product-img" alt="Flower 4">
+                    <div class="product-info">
+                        <h5>Wildflower Pastel Bouquet</h5>
+                        <p>$59.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 Blooming Petals. All Rights Reserved.</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+
+</body>
+
+</html>
